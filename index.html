@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Крольчонок для тебя</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Marck+Script&family=Nunito:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{
+  --powder:#fbd3df; --blush:#ffe9ef; --rose:#f48fb1; --deep:#d6537e; --cream:#fff8ec;
+  --gold:#e8c27a; --ink:#6b3b4d; --white:#fff;
+  --shadow:0 12px 30px rgba(214,83,126,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',system-ui,sans-serif;color:var(--ink);line-height:1.65;
+  background:linear-gradient(180deg,#fff2f6 0%,#ffe4ec 45%,#fff6ec 100%);
+  min-height:100vh;overflow-x:hidden;
+}
+svg{display:block}
+#bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.floater{position:absolute;opacity:.7;animation:drift linear infinite}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) rotate(0)}
+  50%{transform:translate3d(var(--dx),-26px,0) rotate(var(--rot))}
+  100%{transform:translate3d(0,0,0) rotate(0)}
+}
+#page{position:relative;z-index:1;transition:opacity 1.1s ease}
+#page.out{opacity:0}
+main{max-width:980px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+
+/* hero */
+.hero{text-align:center;padding-top:48px}
+.hero .bunny{width:min(230px,52vw);margin:0 auto 6px;animation:bob 3.6s ease-in-out infinite;filter:drop-shadow(0 12px 14px rgba(214,83,126,.22))}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+h1,h2{font-family:'Pacifico',cursive;font-weight:400;color:var(--deep)}
+h1{font-size:clamp(2.2rem,8vw,4rem);line-height:1.2;text-shadow:0 3px 0 #fff,0 8px 18px rgba(214,83,126,.2)}
+.lead{max-width:520px;margin:16px auto 0;font-size:1.12rem;font-weight:500}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto 0;color:var(--gold)}
+.orn::before,.orn::after{content:"";height:2px;width:min(90px,20vw);background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{transform:scaleX(-1)}
+.orn svg{width:22px;height:20px;fill:var(--rose)}
+
+h2{font-size:clamp(1.7rem,5.5vw,2.5rem);text-align:center;margin-bottom:8px}
+.sub{text-align:center;max-width:520px;margin:0 auto 34px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.card{
+  position:relative;background:linear-gradient(160deg,#fff,var(--cream));
+  border-radius:28px;padding:34px 22px 26px;text-align:center;box-shadow:var(--shadow);
+  outline:2px dashed var(--gold);outline-offset:-10px;
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.card:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 36px rgba(214,83,126,.26)}
+.card .ico{width:64px;height:64px;margin:-62px auto 14px;border-radius:50%;background:var(--powder);border:4px solid #fff;display:grid;place-items:center;box-shadow:0 6px 14px rgba(214,83,126,.25)}
+.card .ico svg{width:34px;height:34px}
+.card h3{font-family:'Marck Script',cursive;font-weight:400;font-size:1.7rem;color:var(--deep);line-height:1.2;margin-bottom:8px}
+.card p{font-size:.98rem}
+.facts{padding-top:70px}
+.facts .grid{margin-top:40px;row-gap:56px}
+
+/* why */
+.why{
+  background:linear-gradient(145deg,#fff,var(--blush));border-radius:40px;padding:42px 26px;
+  box-shadow:var(--shadow);border:3px solid #fff;outline:2px solid var(--gold);outline-offset:-3px;
+}
+.why ul{list-style:none;max-width:560px;margin:0 auto;display:grid;gap:16px}
+.why li{display:flex;gap:14px;align-items:flex-start;font-weight:500;font-size:1.05rem}
+.why li svg{flex:none;width:26px;height:24px;margin-top:4px;fill:var(--rose);animation:beat 2.4s ease-in-out infinite}
+.why .mini{width:120px;margin:28px auto 0}
+.note{text-align:center;margin-top:26px;font-family:'Marck Script',cursive;font-size:1.7rem;color:var(--deep)}
+
+/* final button */
+.final{text-align:center;padding:50px 0 110px}
+.final p{margin-bottom:24px;font-weight:600}
+#go{
+  position:relative;font-family:'Pacifico',cursive;font-size:clamp(1.4rem,5.5vw,2rem);color:#fff;
+  background:linear-gradient(135deg,#ff9fbd,#e8527f);border:4px solid #fff;border-radius:999px;
+  padding:22px 46px;cursor:pointer;box-shadow:0 0 0 4px var(--gold),0 16px 34px rgba(214,83,126,.45);
+  animation:pulse 2s ease-in-out infinite;transition:filter .3s;
+}
+#go::before,#go::after{content:"♥\FE0E";position:absolute;top:-14px;font-family:'Nunito',sans-serif;font-size:1.6rem;color:var(--rose);text-shadow:0 2px 0 #fff}
+#go::before{left:18px;transform:rotate(-18deg)}
+#go::after{right:18px;transform:rotate(18deg)}
+#go:hover,#go:focus-visible{animation:hop .7s ease-in-out infinite;filter:brightness(1.07)}
+#go:focus-visible{outline:3px solid var(--deep);outline-offset:6px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1.04)}40%{transform:translateY(-16px) scale(1.08)}60%{transform:translateY(-16px) scale(1.08)}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+
+/* love view */
+#love{
+  position:fixed;inset:0;z-index:5;display:grid;place-items:center;text-align:center;overflow:hidden;
+  background:radial-gradient(circle at 50% 40%,#ffd3e1 0%,#ffa9c6 45%,#f27a9f 100%);
+  opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s 1.4s;
+}
+#love.show{opacity:1;visibility:visible;transition:opacity 1.4s ease}
+#hearts{position:absolute;inset:0;pointer-events:none}
+.heart{position:absolute;top:-10%;line-height:1;animation:fall linear forwards;will-change:transform}
+@keyframes fall{
+  0%{transform:translate3d(0,0,0) rotate(var(--r0));opacity:0}
+  8%{opacity:.95}
+  100%{transform:translate3d(var(--sway),115vh,0) rotate(var(--r1));opacity:.9}
+}
+.msg{position:relative;padding:20px}
+.msg .big{
+  display:inline-block;font-family:'Dancing Script',cursive;font-weight:700;color:#fff;
+  font-size:clamp(4rem,20vw,11rem);line-height:1.05;
+  text-shadow:0 0 18px rgba(255,255,255,.9),0 0 44px rgba(214,40,90,.65),0 6px 0 rgba(214,83,126,.55);
+  animation:heartbeat 1.6s ease-in-out infinite;
+}
+.msg .bn{width:min(120px,28vw);margin:0 auto 6px;animation:bob 3s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.08)}28%{transform:scale(1)}42%{transform:scale(1.06)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .heart{animation:none!important;opacity:.85}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="heart" viewBox="0 0 32 29"><path d="M16 28C-6 12 4-4 16 7 28-4 38 12 16 28Z"/></symbol>
+    <symbol id="cloud" viewBox="0 0 100 60"><g fill="#fff"><circle cx="30" cy="38" r="18"/><circle cx="52" cy="28" r="22"/><circle cx="74" cy="38" r="16"/><rect x="14" y="38" width="72" height="16" rx="8"/></g></symbol>
+    <symbol id="flower" viewBox="0 0 60 60"><g fill="#ffc2d4"><ellipse cx="30" cy="14" rx="9" ry="12"/><ellipse cx="30" cy="14" rx="9" ry="12" transform="rotate(72 30 30)"/><ellipse cx="30" cy="14" rx="9" ry="12" transform="rotate(144 30 30)"/><ellipse cx="30" cy="14" rx="9" ry="12" transform="rotate(216 30 30)"/><ellipse cx="30" cy="14" rx="9" ry="12" transform="rotate(288 30 30)"/></g><circle cx="30" cy="30" r="8" fill="#f7d58b"/></symbol>
+    <symbol id="carrot" viewBox="0 0 40 80"><path d="M20 78 8 26Q20 16 32 26Z" fill="#ffb27a"/><path d="M12 36h9M16 50h8M18 62h5" stroke="#f2965a" stroke-width="2" stroke-linecap="round"/><g fill="#9bd69b"><ellipse cx="20" cy="12" rx="4" ry="11"/><ellipse cx="12" cy="15" rx="4" ry="10" transform="rotate(-28 12 15)"/><ellipse cx="28" cy="15" rx="4" ry="10" transform="rotate(28 28 15)"/></g></symbol>
+    <symbol id="paw" viewBox="0 0 60 60"><g fill="#ffb3c9"><ellipse cx="30" cy="39" rx="15" ry="12"/><circle cx="13" cy="26" r="6"/><circle cx="25" cy="16" r="6.5"/><circle cx="37" cy="16" r="6.5"/><circle cx="48" cy="26" r="6"/></g></symbol>
+    <symbol id="bunny" viewBox="0 0 200 230">
+      <g stroke="#f0bccb" stroke-width="2.5">
+        <g transform="rotate(-10 72 60)"><ellipse cx="72" cy="55" rx="20" ry="52" fill="#fff"/><ellipse cx="72" cy="58" rx="10" ry="37" fill="#ffc9d9" stroke="none"/></g>
+        <g transform="rotate(20 128 60)"><ellipse cx="128" cy="55" rx="20" ry="52" fill="#fff"/><ellipse cx="128" cy="58" rx="10" ry="37" fill="#ffc9d9" stroke="none"/></g>
+        <ellipse cx="100" cy="176" rx="56" ry="48" fill="#fff"/>
+        <ellipse cx="100" cy="118" rx="54" ry="46" fill="#fff"/>
+        <ellipse cx="80" cy="207" rx="17" ry="10" fill="#fff"/><ellipse cx="120" cy="207" rx="17" ry="10" fill="#fff"/>
+      </g>
+      <ellipse cx="66" cy="134" rx="11" ry="7" fill="#ffb3c8" opacity=".75"/><ellipse cx="134" cy="134" rx="11" ry="7" fill="#ffb3c8" opacity=".75"/>
+      <circle cx="80" cy="115" r="6" fill="#5b3a47"/><circle cx="120" cy="115" r="6" fill="#5b3a47"/>
+      <circle cx="82" cy="112.5" r="2.2" fill="#fff"/><circle cx="122" cy="112.5" r="2.2" fill="#fff"/>
+      <ellipse cx="100" cy="128" rx="6" ry="4" fill="#ff8fae"/>
+      <path d="M100 132v6M100 138q-7 7-13 1M100 138q7 7 13 1" fill="none" stroke="#c9758f" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M52 124l-20-4M52 132l-21 3M148 124l20-4M148 132l21 3" stroke="#e5b3c3" stroke-width="2" stroke-linecap="round"/>
+      <use href="#heart" x="85" y="152" width="30" height="27" fill="#f48fb1"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="bg" aria-hidden="true"></div>
+
+<div id="page">
+<main>
+  <section class="hero">
+    <svg class="bunny" viewBox="0 0 200 230" role="img" aria-label="Милый крольчонок"><use href="#bunny"/></svg>
+    <h1>Для тебя, мой Крольчонок</h1>
+    <p class="lead">Маленькая страничка целиком о пушистых ушках и мягких лапках. Сделана для тебя, ведь стоит мне увидеть крольчонка, как я сразу думаю о тебе.</p>
+    <div class="orn"><svg viewBox="0 0 32 29"><use href="#heart"/></svg></div>
+  </section>
+
+  <section class="facts">
+    <h2>Несколько кроличьих секретов</h2>
+    <p class="sub">Четыре настоящих факта, из-за которых ты полюбишь их ещё сильнее.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 60 60"><use href="#carrot"/></svg></div>
+        <h3>Радостный бинки</h3>
+        <p>Счастливый кролик подпрыгивает и крутится в воздухе. Этот танец радости называется «бинки».</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 60 60"><use href="#flower"/></svg></div>
+        <h3>Уши-радары</h3>
+        <p>Каждое ухо двигается отдельно, поэтому кролик слышит каждый шорох вокруг. Ушки ещё и показывают его настроение.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 60 60"><use href="#paw"/></svg></div>
+        <h3>Вечно принюхивающийся носик</h3>
+        <p>Носик крольчонка дёргается почти без остановки, а когда ему любопытно или он взволнован, делает это ещё быстрее.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 32 29" style="fill:#f48fb1"><use href="#heart"/></svg></div>
+        <h3>Мурчание зубками</h3>
+        <p>Довольный кролик тихонько поскрипывает зубами, совсем как мурлыкающий кот. Это знак, что ему спокойно и безопасно.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="why">
+      <h2>Почему крольчата такие милые, как ты</h2>
+      <p class="sub">Потому что, когда я сравниваю, всё сходится.</p>
+      <ul>
+        <li><svg viewBox="0 0 32 29"><use href="#heart"/></svg><span>Они мягкие и тёплые, а рядом с тобой я чувствую точно такое же тепло.</span></li>
+        <li><svg viewBox="0 0 32 29"><use href="#heart"/></svg><span>У них тот же блеск в глазах, когда что-то их восхищает. У тебя я люблю его больше всего.</span></li>
+        <li><svg viewBox="0 0 32 29"><use href="#heart"/></svg><span>Они радуются мелочам и заражают этим всех вокруг.</span></li>
+        <li><svg viewBox="0 0 32 29"><use href="#heart"/></svg><span>Когда ты улыбаешься, мир становится мягче, как при первом взгляде на крольчонка.</span></li>
+      </ul>
+      <svg class="mini" viewBox="0 0 200 230"><use href="#bunny"/></svg>
+      <p class="note">Ты мой любимый крольчонок.</p>
+    </div>
+  </section>
+
+  <section class="final">
+    <p>У меня есть для тебя ещё кое-что. Оно прямо под этой кнопкой.</p>
+    <button id="go" type="button">Нажми меня, пожалуйста</button>
+  </section>
+</main>
+</div>
+
+<div id="love" aria-live="polite">
+  <div id="hearts"></div>
+  <div class="msg">
+    <svg class="bn" viewBox="0 0 200 230"><use href="#bunny"/></svg>
+    <div class="big">I love you</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg', bg=document.getElementById('bg');
+  var kinds=[['cloud',90],['flower',38],['carrot',30],['paw',34],['flower',30],['cloud',70]];
+  var count=window.innerWidth<600?14:24;
+  for(var i=0;i<count;i++){
+    var k=kinds[i%kinds.length], el=document.createElement('div'), size=k[1]*(0.7+Math.random()*0.7);
+    el.className='floater';
+    el.style.left=(Math.random()*96)+'%';
+    el.style.top=(Math.random()*96)+'%';
+    el.style.width=size+'px';
+    el.style.height=(k[0]==='carrot'?size*2:k[0]==='cloud'?size*.6:size)+'px';
+    el.style.setProperty('--dx',(Math.random()*60-30)+'px');
+    el.style.setProperty('--rot',(Math.random()*40-20)+'deg');
+    el.style.animationDuration=(9+Math.random()*10)+'s';
+    el.style.animationDelay=(-Math.random()*12)+'s';
+    var s=document.createElementNS(NS,'svg');
+    s.setAttribute('viewBox',k[0]==='cloud'?'0 0 100 60':k[0]==='carrot'?'0 0 40 80':'0 0 60 60');
+    s.setAttribute('width','100%');s.setAttribute('height','100%');
+    var u=document.createElementNS(NS,'use');u.setAttribute('href','#'+k[0]);
+    s.appendChild(u);el.appendChild(s);bg.appendChild(el);
+  }
+
+  var page=document.getElementById('page'), love=document.getElementById('love'),
+      hearts=document.getElementById('hearts'), btn=document.getElementById('go'), timer=null;
+  var colors=['#ff7aa2','#ff4d7d','#e8325f','#ff9fbd','#d6285a','#ffc2d4','#ff5c8a','#c9184a'];
+
+  function spawn(initial){
+    var h=document.createElement('span'), size=14+Math.random()*34;
+    h.className='heart';
+    h.textContent='\u2665\uFE0E';
+    h.style.left=(Math.random()*100)+'%';
+    h.style.fontSize=size+'px';
+    h.style.color=colors[Math.floor(Math.random()*colors.length)];
+    h.style.setProperty('--sway',(Math.random()*120-60)+'px');
+    h.style.setProperty('--r0',(Math.random()*50-25)+'deg');
+    h.style.setProperty('--r1',(Math.random()*120-60)+'deg');
+    var dur=6+Math.random()*7;
+    h.style.animationDuration=dur+'s';
+    if(initial) h.style.animationDelay=(-Math.random()*dur)+'s';
+    h.style.textShadow='0 0 10px rgba(255,255,255,.55)';
+    hearts.appendChild(h);
+    setTimeout(function(){h.remove()},(dur+1)*1000);
+  }
+
+  btn.addEventListener('click',function(){
+    btn.disabled=true;
+    page.classList.add('out');
+    setTimeout(function(){
+      page.style.display='none';
+      bg.style.display='none';
+      window.scrollTo(0,0);
+      love.classList.add('show');
+      for(var i=0;i<34;i++) spawn(true);
+      timer=setInterval(function(){spawn(false)},320);
+    },1100);
+  });
+})();
+</script>
+</body>
+</html>
